@@ -96,6 +96,25 @@ not in the data (wrong date, not closed yet, a future day), or when the plan
 does not make sense (a stop above a buy's entry, an entry off the 5-minute
 grid). A live in-progress bar is never used.
 
+## Backtesting the rule itself
+
+The replay above tests one plan. `orb_backtest.py` asks the bigger question:
+does the opening-range breakout make money at all, across many stocks?
+
+```bash
+python3 "${CLAUDE_SKILL_DIR}/orb_backtest.py" SPY QQQ AAPL MSFT NVDA TSLA AMZN META AMD GOOGL   # exact rule, 60 days of 5m bars
+python3 "${CLAUDE_SKILL_DIR}/orb_backtest.py" SPY QQQ AAPL MSFT NVDA TSLA --interval 1h         # 60-minute range, about two years
+```
+
+Same rule as trader-entry and trader-exit (close above the 15-minute range
+high, entries by 15:30, out by 15:55, long only), run for all four of or-mid
+or or-low with 1R or 2R at once, with a cent a share of slippage each way
+(`--slip`). It prints each rule's trades, win rate, average R, profit factor
+and the likely range of the average, plus a verdict for the default rule.
+Report it plainly: if the likely range spans zero, there is no edge shown.
+The 1h mode uses a 60-minute range because Yahoo keeps 5-minute bars for 60
+days only; it is a close cousin of the pack's rule, not the same rule.
+
 ## Steps
 
 1. Make sure `trader/plan.json` is today's plan from `/trader-exit`. If there
