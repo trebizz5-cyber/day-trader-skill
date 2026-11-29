@@ -75,7 +75,7 @@ against its source on 2026-10-20 (version 2.4.0).
   "mcpServers": {
     "alpaca": {
       "command": "uvx",
-      "args": ["alpaca-mcp-server"],
+      "args": ["alpaca-mcp-server==2.4.0"],
       "env": {
         "ALPACA_API_KEY": "paste your paper key here, in this file only",
         "ALPACA_SECRET_KEY": "paste your paper secret here, in this file only",
@@ -91,6 +91,9 @@ against its source on 2026-10-20 (version 2.4.0).
    **Keys never go in the chat.** Never ask for them, never read this file
    back into the conversation, and if the user pastes a key anyway, tell them
    to delete that message and make new keys in the Alpaca dashboard.
+   The version is pinned (`==2.4.0`, the one this skill was checked against)
+   so `uvx` never silently pulls a newer server. To upgrade, read the
+   release notes first, then change the number on purpose.
    `ALPACA_PAPER_TRADE` is already true by default; writing it makes it
    visible. `ALPACA_TOOLSETS` is optional and hides the tools they do not need.
 4. Restart Claude Desktop.
